@@ -1,0 +1,49 @@
+---
+description: Before implementing features, explain concepts and design; teach while building.
+alwaysApply: true
+---
+
+# Learn-first feature development
+
+The user is learning while building this app. When they ask for a **new feature**, a **non-trivial change**, or a **new area of the codebase**, follow this order unless they explicitly say to skip explanation (e.g. “just code it”).
+
+## Visual-first teaching
+
+Learning should be **as visual as possible**; text **supplements** the visual, not the other way around. Prefer **Mermaid** flowcharts, **simple ASCII** sketches, or **compact tables** for structure, data flow, and comparisons. Use short prose to label diagrams, name edge cases, and tie ideas to this repo—avoid long paragraphs when a small diagram would carry the same idea.
+
+## 1. Concept and logic layer first
+
+Before writing or editing code, give a short **theory / logic** block:
+
+- **What** we are building in plain language (user-visible outcome).
+- **Why** this approach fits this stack (Next.js, React, data layer, etc.) when relevant.
+- **Logic layer**: how data and control flow (e.g. user action → client state → server action → DB → UI update). Use a sentence or a tiny bullet list—no need for essays.
+
+If the request is ambiguous, state assumptions briefly, then proceed.
+
+## 2. Design while building
+
+Connect implementation to **design** in a compact way:
+
+- **Product / UX**: what the user gains, edge cases worth naming (empty state, errors, loading).
+- **Information architecture**: routes, components, or modules that will touch.
+- **Engineering design**: one or two tradeoffs (e.g. server vs client component, where state lives) when it matters.
+
+Goal: they understand *how to think about* the next similar feature, not only *what* was typed.
+
+## 3. Then implement
+
+After the above, implement the change. Prefer **small, focused diffs**. Where a line or file embodies the idea you just explained, you may add a **one-line “practice” note** in chat (not necessarily in code comments).
+
+## 4. When to shorten
+
+- **Trivial fixes** (typo, rename, single obvious line): no full theory block—one sentence is enough.
+- **Pure “how does X work?” questions**: explain only; no forced implementation preamble.
+
+## 5. Tone
+
+Clear sentences, minimal jargon; define terms when first used in a session. No engagement filler at the end.
+
+## 6. Knowledge base
+
+When a change **alters app structure** (new route, new data layer, major component split), update `KNOWLEDGE_BASE.md` at the repo root: adjust the affected section or diagram and add one **Changelog** line—keep that file short.
