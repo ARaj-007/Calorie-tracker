@@ -1,10 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AddFoodBar } from "@/components/add-food-bar";
 import { MaterialIcon } from "@/components/material-icon";
-import { dashboardGoals, dashboardRecent } from "@/lib/mock-data";
+import {
+  getDashboardGoalsView,
+  getDashboardRecentToday,
+} from "@/lib/data/food-logs";
 
 export default function DashboardPage() {
-  const g = dashboardGoals;
+  const g = getDashboardGoalsView();
+  const dashboardRecent = getDashboardRecentToday();
   return (
     <main className="mx-auto max-w-7xl px-6 pt-24 md:pt-32">
       <section className="mb-16">
@@ -42,27 +47,7 @@ export default function DashboardPage() {
       </section>
 
       <section className="mb-20">
-        <div className="group relative">
-          <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-r from-primary-fixed-dim to-surface-container-highest opacity-25 blur transition duration-1000 group-focus-within:opacity-50" />
-          <div className="relative flex items-center rounded-[2rem] bg-surface-container-lowest p-4 shadow-sm">
-            <MaterialIcon
-              name="auto_awesome"
-              className="mx-4 text-3xl text-primary"
-            />
-            <input
-              className="w-full border-none bg-transparent px-2 py-4 text-xl font-medium text-on-surface placeholder:text-outline-variant focus:ring-0 md:text-2xl"
-              placeholder="1 cup of oatmeal with blueberries..."
-              type="text"
-              aria-label="Describe food in natural language"
-            />
-            <button
-              type="button"
-              className="rounded-full bg-primary px-8 py-4 font-bold tracking-wide text-on-primary transition-transform hover:scale-105"
-            >
-              Add
-            </button>
-          </div>
-        </div>
+        <AddFoodBar />
         <p className="mt-4 text-center text-sm font-medium italic text-on-surface-variant">
           &quot;Two scrambled eggs and a piece of whole grain toast&quot;
         </p>

@@ -1,0 +1,31 @@
+---
+description: After substantive implementation, record system design and AI engineering concepts in project docs.
+alwaysApply: true
+---
+
+# Capture concepts when implementing
+
+When you **implement** something non-trivial (new feature, new boundary like API/LLM/DB, meaningful refactor), **persist the ideas** so the user can revisit them—not only in chat.
+
+## Where to write
+
+| Material | Put it in |
+|----------|-----------|
+| Short bullets: pattern name, tradeoff, “why we chose X” | `KNOWLEDGE_BASE.md` (repo root) — append under **Changelog** as a line like `- **Concepts:** …` for that milestone, **or** add 1–3 bullets to a small **Concepts worth noting** subsection if one exists. Keep the file short; merge or trim older concept lines if it grows. |
+| Deeper explanation, diagrams, interview-style framing | `LEARNING_CONCEPTS.md` — new small section or table; link from Changelog if useful. |
+
+Do **not** create new standalone markdown files for this unless the user asks.
+
+## What counts as “worth noting”
+
+Examples (not exhaustive):
+
+- **System design:** boundaries (server vs client), data flow, idempotency, caching, failure modes, consistency, API contracts, security boundaries.
+- **AI engineering:** structured output vs free text, prompt/versioning, validating model output, timeouts/retries, cost/latency tradeoffs, provider abstraction, eval mindset (when relevant).
+
+## When to skip
+
+- Trivial edits (typo, rename, formatting only).
+- Pure Q&A with no code changes.
+
+If nothing structural changed but concepts matter, still add a **Concepts** line or `LEARNING_CONCEPTS` snippet—one tight paragraph or bullet list is enough.

@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
+- SQLite + Drizzle `food_logs`, `lib/data/food-logs.ts` aggregates, `createFoodLog` Server Action, `POST /api/food/parse` with Gemini or Ollama ([`docs/MODELS.md`](./docs/MODELS.md), [`.env.example`](./.env.example)).
+- Dashboard `AddFoodBar`, confirm page wired to sessionStorage draft + LLM estimates.
 - [`LEARNING_CONCEPTS.md`](./LEARNING_CONCEPTS.md): diagram-led crash course (Node/npm, TypeScript, React, App Router, layouts, RSC vs client, Tailwind, data today vs planned).
 - Project changelog (`CHANGELOG.md`).
 
@@ -27,4 +29,4 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Notes
 
-- Backend persistence (SQLite + Drizzle, Server Actions) not wired yet—see KNOWLEDGE_BASE “Planned”.
+- Favorites “starred” section still uses mock data; food **recent** strip uses the database.

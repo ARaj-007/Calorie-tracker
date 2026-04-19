@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MaterialIcon } from "@/components/material-icon";
-import {
-  favoriteItems,
-  featuredFavorite,
-  recentLogs,
-} from "@/lib/mock-data";
+import { favoriteItems, featuredFavorite } from "@/lib/mock-data";
+import { getRecentLogsLimit } from "@/lib/data/food-logs";
 
 export default function FavoritesPage() {
   const feat = featuredFavorite;
+  const recentLogs = getRecentLogsLimit(12);
   return (
     <main className="mx-auto max-w-7xl px-6 pt-8 md:px-8">
       <section className="mb-12">

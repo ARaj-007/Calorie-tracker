@@ -1,23 +1,34 @@
 import Image from "next/image";
-import { historyGroups, historySummary } from "@/lib/mock-data";
 import { MaterialIcon } from "@/components/material-icon";
+import {
+  getHistoryGroupsToday,
+  getHistorySummaryToday,
+} from "@/lib/data/food-logs";
 
 export default function HistoryPage() {
-  const s = historySummary;
+  const s = getHistorySummaryToday();
+  const historyGroups = getHistoryGroupsToday();
   return (
     <main className="mx-auto max-w-2xl px-6 pt-12">
-      <header className="mb-12">
+      <div className="mb-12">
         <p className="mb-2 text-[10px] font-medium uppercase tracking-widest text-on-surface-variant">
           Today&apos;s Ledger
         </p>
         <h1 className="text-4xl font-extrabold tracking-tight text-on-surface">
           {s.dateLabel}
         </h1>
-      </header>
+      </div>
 
       <div className="space-y-12">
+        {historyGroups.length === 0 ? (
+          <p className="rounded-3xl bg-surface-container-low p-8 text-center text-on-surface-variant">
+            No meals logged today yet. Add something from the home screen.
+          </p>
+        ) : null}
         {historyGroups.map((group) => (
-          <section key={group.label}>
+          <section
+            key={`${group.label}-${group.entries[0]?.id ?? group.time}`}
+          >
             <div className="mb-6 flex items-baseline justify-between">
               <h2 className="text-xs font-extrabold uppercase tracking-[0.2em] text-on-surface-variant">
                 {group.label}

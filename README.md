@@ -39,6 +39,11 @@ npm run build
 npm start
 ```
 
-## Environment variables (later)
+## Environment variables
 
-Create `.env.local` in this folder for secrets (e.g. `OPENAI_API_KEY`). Never commit it; `.gitignore` already excludes `.env*.local`.
+Copy [`.env.example`](./.env.example) to `.env.local` and fill in values. Never commit secrets; `.gitignore` excludes `.env*.local`.
+
+- **LLM:** `LLM_PROVIDER=gemini` (needs `GEMINI_API_KEY`) or `ollama` (local). Model ids and Ollama setup → [`docs/MODELS.md`](./docs/MODELS.md).
+- **Database:** optional `DATABASE_URL` (defaults to `file:./data/app.db`); SQLite is created on first use.
+
+Restart the dev server after changing env vars.

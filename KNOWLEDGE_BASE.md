@@ -10,8 +10,8 @@ Living doc: keep it short. Append **Changelog** per milestone; update diagrams w
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS (tokens in `tailwind.config.ts`, globals in `app/globals.css`)
 - **Fonts / icons:** Manrope (`next/font`), Material Symbols (`globals.css` import)
-- **Data (today):** static mock → [`lib/mock-data.ts`](./lib/mock-data.ts), types → [`lib/types.ts`](./lib/types.ts)
-- **Data (planned):** SQLite file + Drizzle ORM (`lib/db/`); reads in Server Components; writes via Server Actions; optional `app/api/*` later
+- **Data:** SQLite + Drizzle → [`lib/db/`](./lib/db/), queries/mutations → [`lib/data/food-logs.ts`](./lib/data/food-logs.ts); types → [`lib/types.ts`](./lib/types.ts). Favorites “starred” UI still uses [`lib/mock-data.ts`](./lib/mock-data.ts) until you add real favorites.
+- **AI:** `POST` [`app/api/food/parse/route.ts`](./app/api/food/parse/route.ts) → [`lib/nutrition/parse-food-text.ts`](./lib/nutrition/parse-food-text.ts); providers → [`lib/llm/language-model.ts`](./lib/llm/language-model.ts). Env + models → [`docs/MODELS.md`](./docs/MODELS.md), [`.env.example`](./.env.example).
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TB
     AR[App Router RSC and actions]
   end
   subgraph store [Persistence]
-    DS[Mock modules or SQLite file]
+    DS[SQLite food_logs]
   end
   U --> RT
   RT --> AR
@@ -55,7 +55,7 @@ flowchart TB
   BN[BottomNav]
   FB[Fab]
   P["page.tsx / favorites history etc"]
-  LD["lib/mock-data + lib/types"]
+  LD["lib/data/food-logs + lib/types"]
   L0 --> L1
   L1 --> SH
   SH --> H
@@ -120,17 +120,16 @@ Optional later: `app/api/*` between UI and `Q` for JSON clients.
 
 ### Today
 
-- No database.
-- UI imports constants from [`lib/mock-data.ts`](./lib/mock-data.ts).
-- [`lib/persistence.ts`](./lib/persistence.ts) — placeholder + re-exports types; future query/mutation entry.
+- **SQLite** (default `data/app.db`, gitignored) + **Drizzle** schema [`lib/db/schema.ts`](./lib/db/schema.ts), connection + migrations in [`lib/db/index.ts`](./lib/db/index.ts).
+- **Reads:** [`lib/data/food-logs.ts`](./lib/data/food-logs.ts) — dashboard totals, today’s “Recent”, history, favorites “recent logs” strip.
+- **Writes:** [`app/(main)/log/confirm/actions.ts`](./app/(main)/log/confirm/actions.ts) — `createFoodLog` + `revalidatePath`.
+- **LLM parse:** [`app/api/food/parse/route.ts`](./app/api/food/parse/route.ts) (JSON in/out); vendors **Gemini** or **Ollama** via env (see [`docs/MODELS.md`](./docs/MODELS.md)).
+- [`lib/persistence.ts`](./lib/persistence.ts) — still re-exports types; prefer `lib/data/*` for new queries.
 
-### Planned (target architecture)
+### Next ideas (not built yet)
 
-- SQLite file on disk (e.g. `*.db`, gitignored).
-- `lib/db/schema.ts` + `lib/db/index.ts` (Drizzle + connection).
-- Repository-style reads/writes in `lib/data/*` or expanded `lib/persistence.ts`.
-- **Server Actions** (`"use server"`) for mutations + `revalidatePath` where needed.
-- **Route Handlers** under `app/api/` only if JSON/REST or external clients are required.
+- Auth + multi-user row scoping; favorites backed by DB; hydration tracking.
+- Optional extra LLM adapters using the same `generateObject` + Zod path.
 
 ---
 
@@ -156,7 +155,7 @@ flowchart TB
   end
 ```
 
-Today, `getData` is effectively **import mock**; later, **DB queries**.
+Dashboard / history / favorites (recent) call **`lib/data/food-logs`** against SQLite; confirm flow uses **sessionStorage** draft then Server Action insert.
 
 ---
 
@@ -170,7 +169,9 @@ Today, `getData` is effectively **import mock**; later, **DB queries**.
 | One screen’s layout/content | Matching `app/(main)/**/page.tsx` |
 | Shared UI chunk | New or existing file under `components/` |
 | Type shapes | `lib/types.ts` |
-| Fake data for UI | `lib/mock-data.ts` (until DB replaces it) |
+| Food log totals / history / recent strip | `lib/data/food-logs.ts`, `lib/db/schema.ts` |
+| Favorites “starred” demo cards | `lib/mock-data.ts` |
+| LLM env + model choice | `.env.local`, [`docs/MODELS.md`](./docs/MODELS.md) |
 | Next image hosts | `next.config.ts` |
 | AI / project conventions | `.cursor/rules/*.mdc` |
 | Learn stack concepts (diagrams) | [`LEARNING_CONCEPTS.md`](./LEARNING_CONCEPTS.md) |
@@ -181,6 +182,8 @@ Today, `getData` is effectively **import mock**; later, **DB queries**.
 
 Milestones only; full history → [`CHANGELOG.md`](./CHANGELOG.md).
 
+- **2026-04-18** — **Concepts:** vendor-agnostic LLM via **AI SDK** + `generateObject` + **Zod** output contract; **Gemini vs Ollama** selected only in `getResolvedLanguageModel`; **sessionStorage** draft between parse API and confirm to avoid URL/query leaks; **SQLite + Drizzle** for append-only `food_logs`; **`dynamic = force-dynamic`** on `(main)` layout so dashboard reflects new logs after `revalidatePath`.
+- **2026-04-18** — LLM food parse: `POST /api/food/parse`, confirm `createFoodLog` action, dashboard `AddFoodBar`, DB migrations under `lib/db/migrations/`; docs [`docs/MODELS.md`](./docs/MODELS.md), [`.env.example`](./.env.example).
 - **2026-04-18** — Local project path `~/Projects/personal/calorie-tracker`; Git identity via `~/.gitconfig` `includeIf` (`personal` / `school` / `work`); remote `origin` → `devAbhiyansh/calorie-tracker` (push may be blocked on managed machines—use personal network or IT-approved flow).
 - **2026-04-01** — Added project [`CHANGELOG.md`](./CHANGELOG.md); keep detailed release notes there.
 - **2026-04-01** — Added `KNOWLEDGE_BASE.md` (initial stack, FE map, BE today vs planned, diagrams, maintenance note).

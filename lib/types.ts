@@ -56,3 +56,11 @@ export type ParsedConfirmPayload = {
   macros: MacroGrams;
   serving: string;
 };
+
+/** Stored client-side between parse API and /log/confirm */
+export type FoodLogDraftPayload = ParsedConfirmPayload & {
+  rawText: string;
+  isEstimate: boolean;
+  providerId?: string;
+  modelId?: string;
+};

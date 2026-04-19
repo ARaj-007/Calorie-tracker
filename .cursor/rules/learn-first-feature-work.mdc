@@ -47,3 +47,5 @@ Clear sentences, minimal jargon; define terms when first used in a session. No e
 ## 6. Knowledge base
 
 When a change **alters app structure** (new route, new data layer, major component split), update `KNOWLEDGE_BASE.md` at the repo root: adjust the affected section or diagram and add one **Changelog** line—keep that file short.
+
+For **system design / AI engineering concepts** surfaced during implementation, also follow `.cursor/rules/implement-capture-concepts.mdc` (Changelog **Concepts** line or `LEARNING_CONCEPTS.md`).
